@@ -8,6 +8,8 @@ Group project on the CarryBee Data Analyst Technical Assessment datasets (fictit
 
 **Live link:** https://cse438-carrybee-ops-dashboard.vercel.app
 
+**Presentation video:** https://drive.google.com/drive/folders/12UYWES2QeFiztMpuGNHEunlDoDTeGsMz?usp=sharing
+
 The dashboard is a single static page (`index.html`, HTML + CSS + JavaScript, no build step). Open it locally by double-clicking the file.
 
 | Page | What it shows |
