@@ -154,13 +154,13 @@ ORDER BY orders_received_last_7_days DESC, c.id;
 -- Q3. Registered city vs. delivery city mismatch ------------------------
 WITH customer_city AS (
     -- address format is "area, zone, city": keep the text after the last comma
-    SELECT id, TRIM(REGEXP_REPLACE(address, '^.*,', '')) AS registered_city
+    SELECT id, LOWER(TRIM(REGEXP_REPLACE(address, '^.*,', ''))) AS registered_city
     FROM customers
 )
 SELECT COUNT(DISTINCT o.customer_id) FILTER (
-           WHERE o.delivery_city <> c.registered_city) AS customers_with_city_mismatch,
+           WHERE LOWER(o.delivery_city) <> c.registered_city) AS customers_with_city_mismatch,
        COUNT(*) FILTER (
-           WHERE o.delivery_city <> c.registered_city) AS mismatched_delivered_orders,
+           WHERE LOWER(o.delivery_city) <> c.registered_city) AS mismatched_delivered_orders,
        COUNT(DISTINCT o.customer_id) AS customers_with_deliveries
 FROM orders o
 JOIN customer_city c ON c.id = o.customer_id
@@ -168,7 +168,7 @@ WHERE o.order_status = 'Delivery';                    -- received = delivered
 
 -- Q3, supporting result: the same count over every final status
 WITH customer_city AS (
-    SELECT id, TRIM(REGEXP_REPLACE(address, '^.*,', '')) AS registered_city
+    SELECT id, LOWER(TRIM(REGEXP_REPLACE(address, '^.*,', ''))) AS registered_city
     FROM customers
 )
 SELECT COUNT(DISTINCT o.customer_id) AS customers_any_status,
@@ -176,7 +176,7 @@ SELECT COUNT(DISTINCT o.customer_id) AS customers_any_status,
        COUNT(*) AS mismatched_orders_any_status
 FROM orders o
 JOIN customer_city c ON c.id = o.customer_id
-WHERE o.delivery_city <> c.registered_city;
+WHERE LOWER(o.delivery_city) <> c.registered_city;
 
 -- Q4. Top 3 delivery men per delivery city ------------------------------
 WITH performance AS (
